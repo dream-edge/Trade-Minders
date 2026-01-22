@@ -44,7 +44,7 @@ export function Header() {
     return (
         <header
             ref={headerRef}
-            className="fixed top-0 left-0 right-0 z-50 flex items-center transition-none px-6 lg:px-12 h-[90px]"
+            className="fixed top-0 left-0 right-0 z-50 flex items-center transition-none px-12 lg:px-32 h-[90px]"
         >
             <div className="w-full flex items-center justify-between">
                 {/* Logo */}
@@ -61,7 +61,7 @@ export function Header() {
                         <Link
                             key={link.href}
                             href={link.href}
-                            className="text-[11px] uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors duration-300"
+                            className="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors duration-300"
                         >
                             {link.label}
                         </Link>
@@ -70,12 +70,12 @@ export function Header() {
 
                 {/* Actions */}
                 <div className="flex items-center gap-6">
-                    <Link href="/login" className="text-[11px] uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors">
+                    <Link href="/login" className="text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors">
                         Account
                     </Link>
                     <button
                         onClick={openCart}
-                        className="relative text-[11px] uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors"
+                        className="relative text-xs uppercase tracking-[0.2em] text-white/60 hover:text-white transition-colors"
                     >
                         Cart ({itemCount})
                     </button>

@@ -37,7 +37,7 @@ export function ProductFilters({ categories }: ProductFiltersProps) {
                 <div className="space-y-4 flex flex-col">
                     <button
                         onClick={() => updateFilters('category', '')}
-                        className={`text-[10px] uppercase tracking-widest text-left transition-all ${!currentCategory ? 'text-white' : 'text-white/20 hover:text-white hover:translate-x-1'}`}
+                        className={`text-xs uppercase tracking-widest text-left py-1 transition-all duration-300 ${!currentCategory ? 'text-[#c9a962] pl-2 border-l border-[#c9a962]' : 'text-white/40 hover:text-white hover:pl-1'}`}
                     >
                         Explore All
                     </button>
@@ -45,7 +45,7 @@ export function ProductFilters({ categories }: ProductFiltersProps) {
                         <button
                             key={category.id}
                             onClick={() => updateFilters('category', category.slug)}
-                            className={`text-[10px] uppercase tracking-widest text-left transition-all ${currentCategory === category.slug ? 'text-white' : 'text-white/20 hover:text-white hover:translate-x-1'}`}
+                            className={`text-xs uppercase tracking-widest text-left py-1 transition-all duration-300 ${currentCategory === category.slug ? 'text-[#c9a962] pl-2 border-l border-[#c9a962]' : 'text-white/40 hover:text-white hover:pl-1'}`}
                         >
                             {category.name}
                         </button>
@@ -67,7 +67,7 @@ export function ProductFilters({ categories }: ProductFiltersProps) {
                     ))}
                 </div>
             </div>
-        </div>
+        </div >
     );
 }
 

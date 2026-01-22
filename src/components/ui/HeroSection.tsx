@@ -38,8 +38,8 @@ export function HeroSection() {
                     </div>
 
                     <h1 ref={titleRef} className="text-5xl md:text-8xl lg:text-9xl font-light mb-8 leading-[1]">
-                        The Art of <br />
-                        <span className="italic">Minimal</span> Living
+                        Redefining <br />
+                        <span className="italic">Modern</span> Luxury
                     </h1>
 
                     <p ref={textRef} className="text-lg md:text-xl text-white/40 max-w-2xl mb-12 font-light leading-relaxed">

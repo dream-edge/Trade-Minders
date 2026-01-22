@@ -218,18 +218,50 @@ export function ProductForm({ initialData, categories, isEditing = false }: Prod
                                 )}
                             </div>
 
-                            <div>
-                                <label className="block text-xs uppercase tracking-wider text-white/50 mb-2">Image URL</label>
-                                <input
-                                    type="url"
-                                    value={formData.image}
-                                    onChange={(e) => setFormData({ ...formData, image: e.target.value })}
-                                    className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[#c9a962] transition-colors"
-                                    placeholder="https://"
-                                />
-                                <p className="text-[10px] text-white/30 mt-2">
-                                    Paste a direct link to a JPG, PNG, or WebP image.
-                                </p>
+                            <div className="space-y-4">
+                                <div>
+                                    <label className="block text-xs uppercase tracking-wider text-white/50 mb-2">Upload Image</label>
+                                    <input
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={(e) => {
+                                            const file = e.target.files?.[0];
+                                            if (file) {
+                                                const reader = new FileReader();
+                                                reader.onloadend = () => {
+                                                    const base64String = reader.result as string;
+                                                    setImagePreview(base64String);
+                                                    setFormData({ ...formData, image: base64String });
+                                                };
+                                                reader.readAsDataURL(file);
+                                            }
+                                        }}
+                                        className="w-full text-xs text-white file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#c9a962] file:text-black hover:file:bg-[#d4b775] transition-colors bg-white/5 rounded-lg border border-white/10"
+                                    />
+                                    <p className="text-[10px] text-white/30 mt-2">
+                                        Select an image from your device.
+                                    </p>
+                                </div>
+
+                                <div className="relative">
+                                    <div className="absolute inset-0 flex items-center">
+                                        <div className="w-full border-t border-white/10"></div>
+                                    </div>
+                                    <div className="relative flex justify-center text-xs uppercase">
+                                        <span className="bg-[#111] px-2 text-white/30">Or use URL</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-xs uppercase tracking-wider text-white/50 mb-2">Image URL</label>
+                                    <input
+                                        type="url"
+                                        value={formData.image.startsWith('data:') ? '' : formData.image}
+                                        onChange={(e) => setFormData({ ...formData, image: e.target.value })}
+                                        className="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-xs text-white placeholder-white/20 focus:outline-none focus:border-[#c9a962] transition-colors"
+                                        placeholder="https://"
+                                    />
+                                </div>
                             </div>
                         </div>
                     </div>

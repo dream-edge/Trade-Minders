@@ -50,7 +50,7 @@ export function FeaturedCategories() {
                     {categories.map((category) => (
                         <div key={category.slug} className="category-item group">
                             <Link href={`/products?category=${category.slug}`}>
-                                <div className="relative aspect-[4/5] overflow-hidden mb-6 bg-[#0a0a0a]">
+                                <div className="relative aspect-[3/4] overflow-hidden mb-6 bg-[#0a0a0a] border border-white/5 group-hover:border-[#c9a962]/30 transition-colors duration-500">
                                     <Image
                                         src={category.image}
                                         alt={category.name}
@@ -60,9 +60,9 @@ export function FeaturedCategories() {
                                     />
                                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                                 </div>
-                                <div className="flex justify-between items-center border-b border-white/5 pb-4 transition-colors group-hover:border-[#c9a962]">
-                                    <h3 className="text-lg font-light uppercase tracking-widest">{category.name}</h3>
-                                    <span className="text-[10px] uppercase tracking-widest text-[#c9a962]">Browse</span>
+                                <div className="flex justify-between items-end border-b border-white/5 pb-4 transition-colors group-hover:border-[#c9a962]">
+                                    <h3 className="text-xl md:text-2xl font-light uppercase tracking-widest">{category.name}</h3>
+                                    <span className="text-xs uppercase tracking-widest text-[#c9a962] opacity-0 group-hover:opacity-100 transform translate-x-[-10px] group-hover:translate-x-0 transition-all duration-300">Browse</span>
                                 </div>
                             </Link>
                         </div>
